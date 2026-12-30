@@ -124,7 +124,7 @@ class TildToggleableEntity(TildEntity):
         return await self.hass.data[DOMAIN][CLIENT].set_property_state(self._sensor_data_key, ON)
 
     async def async_turn_off(self, **kwargs):
-        """Turn the toggleable on."""
+        """Turn the toggleable off."""
         return await self.hass.data[DOMAIN][CLIENT].set_property_state(self._sensor_data_key, OFF)
 
 

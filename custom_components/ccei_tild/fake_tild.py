@@ -231,9 +231,7 @@ class FakeTildBox:
                         connection, value, self.message_key_to_property[key]
                     )
                 else:
-                    print(
-                        connection, f"Handle unknown JSON message key '{key}' => '{value}' request"
-                    )
+                    print(f"Handle unknown JSON message key '{key}' => '{value}' request")
                     self.reply(
                         connection, f"ERROR: unknown JSON message key '{key}' => '{value}' request"
                     )

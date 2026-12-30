@@ -28,7 +28,7 @@ from .entity import TildSwitchEntity
 
 
 async def async_setup_entry(hass, entry, async_add_devices):
-    """Set up sensor platform."""
+    """Set up switch platform."""
     coordinator = hass.data[DOMAIN][COORDINATOR]
     switchs = [
         TildFiltrationSwitch(coordinator, entry, hass),

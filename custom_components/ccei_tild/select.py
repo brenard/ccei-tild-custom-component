@@ -77,7 +77,7 @@ from .entity import TildSelectEntity
 
 
 async def async_setup_entry(hass, entry, async_add_devices):
-    """Set up sensor platform."""
+    """Set up select platform."""
     coordinator = hass.data[DOMAIN][COORDINATOR]
     selects = [
         TildLightIntensitySelect(coordinator, entry, hass),

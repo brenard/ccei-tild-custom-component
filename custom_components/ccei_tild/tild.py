@@ -314,8 +314,6 @@ PROPERTIES_CODES = {
     AUX_PROG_ENABLED: ON_OFF_CODES,  # 0 or 1
     AUX_PROG_WEEK_END_MODE_ENABLED: ON_OFF_CODES,  # 0 or 1
     AUX_PROG_FIRST_RANGE_ENABLED: ON_OFF_CODES,  # 0 or 1
-    AUX_PROG_WEEK_END_MODE_ENABLED: ON_OFF_CODES,  # 0 or 1
-    AUX_PROG_FIRST_RANGE_ENABLED: ON_OFF_CODES,  # 0 or 1
     AUX_PROG_FIRST_RANGE_START_HOUR_CODE: HOUR_CODES,  # hour code
     AUX_PROG_FIRST_RANGE_END_HOUR_CODE: HOUR_CODES,  # hour code
     AUX_PROG_SECOND_RANGE_ENABLED: ON_OFF_CODES,  # 0 or 1
@@ -583,7 +581,7 @@ class CceiTildClient:
         self.port = int(port) if port else 30302
         LOGGER.debug("Instanciate Tild client on %s:%d", self.host, self.port)
 
-    async def _call_tild(self, message, awaiting_answser=True):
+    async def _call_tild(self, message, awaiting_answer=True):
         """Call tild"""
         message = json.dumps(message) if isinstance(message, dict) else message
         LOGGER.debug("Start connection to tcp://%s:%d...", self.host, self.port)
@@ -592,12 +590,12 @@ class CceiTildClient:
         try:
             LOGGER.debug(
                 "Send message '%s' and awaiting answer..."
-                if awaiting_answser
+                if awaiting_answer
                 else "Send message '%s' without awaiting answer...",
                 message,
             )
             writer.write(message.encode(self.encoding))
-            if not awaiting_answser:
+            if not awaiting_answer:
                 return True
             data = await reader.read(256)
             data = data.decode(self.encoding)
@@ -637,7 +635,7 @@ class CceiTildClient:
             log_sensors_data_diff(self.last_sensors_data[RAW_DATA], new_data[RAW_DATA])
         self.last_sensors_data = new_data
 
-    async def set_property_state(self, prop, state, prop_is_state=False):
+    async def set_property_state(self, prop, state):
         """Set property on Tild"""
         if prop not in PROPERTIES_MESSAGE_KEY:
             raise NotImplementedError(f"No message key known for property {prop}.")
@@ -664,10 +662,3 @@ class CceiTildClient:
         if self.hass:
             self.hass.data[DOMAIN][COORDINATOR].async_set_updated_sensors_data(sensors_data)
         return True
-        # pylint: disable=unreachable
-        if (prop_is_state and sensors_data[prop] == state) or (
-            not prop_is_state and sensors_data[prop] == code
-        ):
-            return True
-        LOGGER.error("Fail to set %s to %s (%s)", prop, state, code)
-        return False
