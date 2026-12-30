@@ -1,6 +1,7 @@
 """TildEntity class"""
 
 import logging
+from typing import ClassVar
 
 from homeassistant.components.light import ENTITY_ID_FORMAT as LIGHT_ENTITY_ID_FORMAT
 from homeassistant.components.light import LightEntity
@@ -13,7 +14,16 @@ from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import callback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CLIENT, DOMAIN, LAST_REFRESH, MANUFACTER, NAME, OFF, ON, SENSORS_DATA
+from .const import (
+    CLIENT,
+    DOMAIN,
+    LAST_REFRESH,
+    MANUFACTURER,
+    NAME,
+    OFF,
+    ON,
+    SENSORS_DATA,
+)
 from .tild import PROPERTIES_CODES
 
 LOGGER = logging.getLogger(__name__)
@@ -28,7 +38,7 @@ class TildEntity(CoordinatorEntity):
     _entity_id_format = None
     _sensor_data_key = None
     _sensor_data_code_key = None
-    _sensor_data_extra_keys = {}
+    _sensor_data_extra_keys: ClassVar[dict[str, str]] = {}
 
     def __init__(self, coordinator, config_entry, hass):
         """Initialize the entity."""
@@ -65,7 +75,7 @@ class TildEntity(CoordinatorEntity):
         """Return device registry information for this entity."""
         return {
             "identifiers": {(self.config_entry.entry_id, DOMAIN)},
-            "manufacturer": MANUFACTER,
+            "manufacturer": MANUFACTURER,
             "name": NAME,
         }
 

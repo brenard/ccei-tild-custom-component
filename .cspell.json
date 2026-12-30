@@ -1,0 +1,26 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "dictionaries": ["python", "bash"],
+  "words": [
+    "tetienne",
+    "oncleben",
+    "brenard",
+    "renard",
+    "zionetrix",
+    "homeassistant",
+    "tild",
+    "hacs",
+    "HACF",
+    "hass",
+    "hassfest",
+    "ccei",
+    "dbus",
+    "thermoregulated",
+    "toggleable",
+    "analyse",
+    "SOCK_DGRAM",
+    "SO_REUSEADDR",
+    "onoff"
+  ]
+}

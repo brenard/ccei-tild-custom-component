@@ -6,6 +6,7 @@ import random
 import select
 import socket
 from datetime import datetime
+from typing import ClassVar
 
 from .const import (
     SYSTEM_DATE_DAY,
@@ -28,12 +29,12 @@ from .tild import (
 class FakeTildBox:
     """Fake Tild box"""
 
-    host = "0.0.0.0"
+    host = "0.0.0.0"  # nosec
     port = 30302
     discover_port = 30303
     sock = None
 
-    message_key_to_property = {
+    message_key_to_property: ClassVar[dict[str, str]] = {
         message_key: prop for prop, message_key in PROPERTIES_MESSAGE_KEY.items()
     }
 
@@ -51,14 +52,15 @@ class FakeTildBox:
             f"{self.host}:{self.discover_port}"
         )
 
-        self.name = f"TILD{random.randrange(1000, 9999):04}"
+        self.name = f"TILD{random.randrange(1000, 9999):04}"  # nosec
         print(f"Tild device name: {self.name}")
 
         # Initialize properties state
         self.properties_state = {
-            prop: random.choice(list(codes.keys())) for prop, codes in PROPERTIES_CODES.items()
+            prop: random.choice(list(codes.keys()))  # nosec
+            for prop, codes in PROPERTIES_CODES.items()
         }
-        self.properties_state[WATER_TEMPERATURE] = random.randrange(20, 30)
+        self.properties_state[WATER_TEMPERATURE] = random.randrange(20, 30)  # nosec
         print(
             "Properties initialized:\n"
             + (
@@ -79,7 +81,7 @@ class FakeTildBox:
     def get_state_data(self):
         """Generate state data string"""
         # Water temperature evolution
-        self.properties_state[WATER_TEMPERATURE] += random.choice([-1, 0, 1])
+        self.properties_state[WATER_TEMPERATURE] += random.choice([-1, 0, 1])  # nosec
         now = datetime.now()
 
         properties = {

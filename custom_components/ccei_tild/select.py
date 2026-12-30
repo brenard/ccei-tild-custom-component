@@ -1,5 +1,7 @@
 """Select platform"""
 
+from typing import ClassVar
+
 from homeassistant.const import PERCENTAGE, UnitOfTemperature
 
 from .const import (
@@ -248,7 +250,7 @@ class TildFiltrationProgrammingSecondRangeEndHourSelect(TildSelectEntity):
 
     _sensor_data_key = FIL_PROG_SECOND_RANGE_END_HOUR
     _sensor_data_code_key = FIL_PROG_SECOND_RANGE_END_HOUR_CODE
-    _sensor_data_extra_keys = {
+    _sensor_data_extra_keys: ClassVar[dict[str, str]] = {
         "raw_hour_code": FIL_PROG_SECOND_RANGE_END_HOUR_CODE,
     }
 
@@ -260,7 +262,7 @@ class TildFiltrationProgrammingThirdRangeStartHourSelect(TildSelectEntity):
 
     _sensor_data_key = FIL_PROG_THIRD_RANGE_START_HOUR
     _sensor_data_code_key = FIL_PROG_THIRD_RANGE_START_HOUR_CODE
-    _sensor_data_extra_keys = {
+    _sensor_data_extra_keys: ClassVar[dict[str, str]] = {
         "raw_hour_code": FIL_PROG_THIRD_RANGE_START_HOUR_CODE,
     }
 

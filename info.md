@@ -15,11 +15,11 @@ intensity), and update programming schedules.
 During setup, the integration attempts to discover your Tild box using the same discovery method
 as the mobile app. If detected, confirm the details; otherwise enter:
 
-* The name of your Tild box (used to identify the device in Home Assistant)
+- The name of your Tild box (used to identify the device in Home Assistant)
 
-* The IP address or hostname of the Tild box
+- The IP address or hostname of the Tild box
 
-* The refresh interval (default: 5 minutes)
+- The refresh interval (default: 5 minutes)
 
 **Note:** Use a static IP address or a DHCP reservation so the integration does not need to be
 reconfigured after an address change.

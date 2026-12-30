@@ -5,7 +5,7 @@ from homeassistant.components.select import DOMAIN as SELECT
 from homeassistant.components.sensor import DOMAIN as SENSOR
 from homeassistant.components.switch import DOMAIN as SWITCH
 
-MANUFACTER = "CCEI"
+MANUFACTURER = "CCEI"
 NAME = "Tild"
 DOMAIN = "ccei_tild"
 PLATFORMS = [SENSOR, LIGHT, SWITCH, SELECT]

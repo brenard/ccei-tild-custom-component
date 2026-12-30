@@ -1,5 +1,7 @@
 """Switch platform"""
 
+from typing import ClassVar
+
 from .const import (
     AUX_PROG_ENABLED,
     AUX_PROG_FIRST_RANGE_ENABLED,
@@ -31,7 +33,7 @@ from .entity import TildSwitchEntity
 async def async_setup_entry(hass, entry, async_add_devices):
     """Set up switch platform."""
     coordinator = hass.data[DOMAIN][COORDINATOR]
-    switchs = [
+    switches = [
         TildFiltrationSwitch(coordinator, entry, hass),
         TildLightProgrammingDuskModeSwitch(coordinator, entry, hass),
         TildLightProgrammingWeekEndModeSwitch(coordinator, entry, hass),
@@ -53,7 +55,7 @@ async def async_setup_entry(hass, entry, async_add_devices):
         TildAuxiliaryProgrammingWeekEndSecondRangeSwitch(coordinator, entry, hass),
         TildAuxiliaryProgrammingWeekEndThirdRangeSwitch(coordinator, entry, hass),
     ]
-    async_add_devices(switchs)
+    async_add_devices(switches)
 
 
 class TildFiltrationSwitch(TildSwitchEntity):
@@ -63,7 +65,7 @@ class TildFiltrationSwitch(TildSwitchEntity):
     _attr_icon = "mdi:filter-cog-outline"
 
     _sensor_data_key = FIL_ENABLED
-    _sensor_data_extra_keys = {
+    _sensor_data_extra_keys: ClassVar[dict[str, str]] = {
         "enslaved_by_light": FIL_ENSLAVED_BY_LIGHT_ENABLED,
     }
 

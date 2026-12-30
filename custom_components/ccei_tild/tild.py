@@ -217,6 +217,8 @@ GET_SENSORS_DATA_MESSAGE = "Begin"
 DISCOVER_DATA_MESSAGE = "D"
 
 PROPERTIES_MESSAGE_KEY = {
+    # cSpell:ignore toft, cmff, sprj, prcn, plum, pspd, mprj, pret, aprj, mprw, prjs, prjl, prws
+    # cSpell:ignore prwl, sfil, mfil, afil, mpfw, maux, mapw
     WATER_TEMPERATURE_OFFSET_CODE: "toft",  # water temperature offset code
     FIL_ENSLAVED_BY_LIGHT_ENABLED: "cmff",  # 0 or 1
     LIGHT_ENABLED: "sprj",  # 0 or 1
@@ -391,10 +393,9 @@ def parse_sensors_data(data, system_host=None):
     LOGGER.debug("Raw data received: %s", data)
     data = data[-160:] if len(data) > 160 else data
 
-    # Compute initial state from idendified properties positions
+    # Compute initial state from identified properties positions
     state = {
-        key: "".join(map(lambda x: data[x], pos))
-        for key, pos in IDENTIFIED_PROPERTIES_POSITIONS.items()
+        key: "".join(data[x] for x in pos) for key, pos in IDENTIFIED_PROPERTIES_POSITIONS.items()
     }
 
     # Convert properties values to integer base 10 (expect properties with raw value)
@@ -429,7 +430,7 @@ def parse_sensors_data(data, system_host=None):
         LOGGER.debug("Binary properties bit %d = %s (%s)", bit, data[bit], state[bit_key])
         for prop, pos in properties.items():
             # pylint: disable=cell-var-from-loop
-            bin_value = "".join(map(lambda x: state[bit_key][x], pos))
+            bin_value = "".join(state[bit_key][x] for x in pos)
             state[prop] = int(bin_value, 2)
             if PROPERTIES_CODES.get(prop) == ON_OFF_CODES:
                 state[prop] = ON if state[prop] else OFF
@@ -452,7 +453,7 @@ def parse_sensors_data(data, system_host=None):
     state[RAW_DATA] = data
     state[SYSTEM_HOST] = system_host
 
-    # Add None state for non-idendified properties
+    # Add None state for non-identified properties
     for prop in PROPERTIES_CODES:
         if prop not in state:
             state[prop] = None
@@ -511,7 +512,7 @@ def log_sensors_data_diff(ref_raw_data, *other_raw_data):
     diff_msg = []
     if diff["identified_pos_diff"]:
         diff_msg.append(
-            "Raw idendified position differences:\n"
+            "Raw identified position differences:\n"
             + "\n".join(
                 [
                     f" - {idx} ({diff['identified_pos'][idx]}, {' => '.join(diff['diff'][idx])})"
@@ -521,7 +522,7 @@ def log_sensors_data_diff(ref_raw_data, *other_raw_data):
         )
     if diff["non_identified_pos_diff"]:
         diff_msg.append(
-            "Raw non-idendified position differences:\n"
+            "Raw non-identified position differences:\n"
             + "\n".join(
                 [
                     f" - {idx} ({' => '.join(diff['diff'][idx])})"
@@ -543,7 +544,7 @@ def log_sensors_data_diff(ref_raw_data, *other_raw_data):
 
     LOGGER.debug(
         "Differences:%s",
-        " No deteted differences" if not diff_msg else ("\n" + "\n".join(diff_msg)),
+        " No detected differences" if not diff_msg else ("\n" + "\n".join(diff_msg)),
     )
 
 
@@ -560,7 +561,7 @@ def discover_host():
         sock_udp.sendto(DISCOVER_DATA_MESSAGE.encode(), ("255.255.255.255", 30303))
         data, server = sock_udp.recvfrom(256)
         name = data.decode("UTF-8")
-    except Exception:  # pylint: disable=broad-exception-caught
+    except Exception:  # pylint: disable=broad-exception-caught  # noqa: BLE001
         LOGGER.debug("No reply on our discover request")
     finally:
         sock_udp.close()
@@ -580,7 +581,7 @@ class CceiTildClient:
         self.hass = hass
         self.host = host
         self.port = int(port) if port else 30302
-        LOGGER.debug("Instanciate Tild client on %s:%d", self.host, self.port)
+        LOGGER.debug("Instantiate Tild client on %s:%d", self.host, self.port)
 
     async def _call_tild(self, message, awaiting_answer=True):
         """Call tild"""
@@ -605,7 +606,7 @@ class CceiTildClient:
             LOGGER.debug("Answer received: %s", data)
             return data
         except (OSError, ConnectionRefusedError):
-            LOGGER.exception("Error occured calling Tild host %s (message=%s)", self.host, message)
+            LOGGER.exception("Error occurred calling Tild host %s (message=%s)", self.host, message)
         finally:
             writer.close()
             await writer.wait_closed()

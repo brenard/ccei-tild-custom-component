@@ -62,7 +62,7 @@ diff = diff_sensors_data(ref_raw_data, *opts.data)
 
 if diff["identified_pos_diff"]:
     print(
-        "Raw idendified position differences: "
+        "Raw identified position differences: "
         + ", ".join(
             [
                 f"{idx} ({diff['identified_pos'][idx]}, {' => '.join(diff['diff'][idx])})"
@@ -73,7 +73,7 @@ if diff["identified_pos_diff"]:
 if diff["non_identified_pos_diff"]:
     print(
         format_in_red(
-            "Raw non-idendified position differences:\n"
+            "Raw non-identified position differences:\n"
             + "\n".join(
                 [
                     f"- {idx} ({' => '.join(diff['diff'][idx])})"

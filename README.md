@@ -7,7 +7,7 @@ schedules.
 
 It is initially based on [Ricky_D](https://forum.hacf.fr/u/Ricky_D)'s work reversing the protocol
 between the [smartphone app](https://play.google.com/store/apps/details?id=com.ccei.tild) and the
-device, before I taked care about this project to make it a real and complete Home-Assistant
+device, before I took care about this project to make it a real and complete Home-Assistant
 integration. Thanks to him!
 
 **Note:** This integration started on [the HACF forum](https://forum.hacf.fr/t/tild-piscine/22627).
@@ -20,7 +20,7 @@ Starting with Home Assistant 2026.11, the Marketplace is built into Home Assista
 standalone HACS installation workflows (existing custom repositories and updates remain supported).
 
 1. Open **Settings > Marketplace** (or add the custom repository `brenard/ccei-tild-custom-component`
-   via *Add from link* if it is not yet listed in the catalog).
+   via _Add from link_ if it is not yet listed in the catalog).
 2. Install **CCEI Tild** and restart Home Assistant if prompted.
 3. Go to **Settings > Devices & services**, click **+ Add integration**, and select **CCEI Tild**.
 
@@ -54,7 +54,7 @@ automatically discovered when you add the integration, or you could enter the `1
 
 **Note:** You can disable it by setting `USE_FAKE_TILD=0` in the `manage` script.
 
-Futhermore, the `manage analyse-tild-state-data` command is provided to help to analyse raw status
+Furthermore, the `manage analyse-tild-state-data` command is provided to help to analyse raw status
 data retrieved from Tild box:
 
 ```

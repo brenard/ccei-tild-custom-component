@@ -4,3 +4,4 @@
 __pycache__
 *.pyc
 /custom_components/hacs
+/node_modules

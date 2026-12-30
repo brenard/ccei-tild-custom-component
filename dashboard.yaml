@@ -25,7 +25,7 @@ views:
           - type: conditional
             conditions:
               - entity: switch.tild_filtration_prog_status
-                state: 'off'
+                state: "off"
             card:
               type: entities
               title: Filtration
@@ -36,7 +36,7 @@ views:
           - type: conditional
             conditions:
               - entity: switch.tild_filtration_prog_status
-                state: 'on'
+                state: "on"
             card:
               type: entities
               title: Filtration
@@ -46,7 +46,7 @@ views:
           - type: conditional
             conditions:
               - entity: switch.tild_filtration_prog_status
-                state: 'on'
+                state: "on"
             card:
               type: vertical-stack
               cards:
@@ -62,7 +62,7 @@ views:
                     - type: conditional
                       conditions:
                         - entity: switch.tild_filtration_prog_first_range_status
-                          state: 'on'
+                          state: "on"
                       card:
                         type: entities
                         entities:
@@ -75,7 +75,7 @@ views:
                     - type: conditional
                       conditions:
                         - entity: switch.tild_filtration_prog_second_range_status
-                          state: 'on'
+                          state: "on"
                       card:
                         type: entities
                         entities:
@@ -89,7 +89,7 @@ views:
                     - type: conditional
                       conditions:
                         - entity: switch.tild_filtration_prog_third_range_status
-                          state: 'on'
+                          state: "on"
                       card:
                         type: entities
                         entities:
@@ -99,7 +99,7 @@ views:
                     - type: conditional
                       conditions:
                         - entity: switch.tild_filtration_prog_week_end_mode_status
-                          state: 'on'
+                          state: "on"
                       card:
                         type: vertical-stack
                         cards:
@@ -111,7 +111,7 @@ views:
                             conditions:
                               - entity: >-
                                   switch.tild_filtration_prog_week_end_first_range_status
-                                state: 'on'
+                                state: "on"
                             card:
                               type: entities
                               entities:
@@ -128,7 +128,7 @@ views:
                             conditions:
                               - entity: >-
                                   switch.tild_filtration_prog_week_end_second_range_status
-                                state: 'on'
+                                state: "on"
                             card:
                               type: entities
                               entities:
@@ -145,7 +145,7 @@ views:
                             conditions:
                               - entity: >-
                                   switch.tild_filtration_prog_week_end_third_range_status
-                                state: 'on'
+                                state: "on"
                             card:
                               type: entities
                               entities:
@@ -186,7 +186,7 @@ views:
                 - type: conditional
                   conditions:
                     - entity: switch.tild_light_prog_dusk_mode_status
-                      state: 'off'
+                      state: "off"
                   card:
                     type: entities
                     entities:
@@ -197,14 +197,14 @@ views:
                 - type: conditional
                   conditions:
                     - entity: switch.tild_light_prog_week_end_mode_status
-                      state: 'on'
+                      state: "on"
                   card:
                     type: vertical-stack
                     cards:
                       - type: conditional
                         conditions:
                           - entity: switch.tild_light_prog_dusk_mode_status
-                            state: 'off'
+                            state: "off"
                         card:
                           type: entities
                           entities:
