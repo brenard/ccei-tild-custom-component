@@ -51,7 +51,7 @@ class FakeTildBox:
             f"{self.host}:{self.discover_port}"
         )
 
-        self.name = f"TILD{random.randrange(1000,9999):04}"
+        self.name = f"TILD{random.randrange(1000, 9999):04}"
         print(f"Tild device name: {self.name}")
 
         # Initialize properties state
@@ -64,10 +64,12 @@ class FakeTildBox:
             + (
                 "\n".join(
                     [
-                        f"- {item}: {PROPERTIES_CODES[item][self.properties_state[item]]} "
-                        f"({self.properties_state[item]})"
-                        if item in PROPERTIES_CODES
-                        else f"- {item}: {self.properties_state[item]}"
+                        (
+                            f"- {item}: {PROPERTIES_CODES[item][self.properties_state[item]]} "
+                            f"({self.properties_state[item]})"
+                            if item in PROPERTIES_CODES
+                            else f"- {item}: {self.properties_state[item]}"
+                        )
                         for item in sorted(self.properties_state)
                     ]
                 )
@@ -81,7 +83,7 @@ class FakeTildBox:
         now = datetime.now()
 
         properties = {
-            SYSTEM_DATE_YEAR: f"{now.year-2000:02}",
+            SYSTEM_DATE_YEAR: f"{now.year - 2000:02}",
             SYSTEM_DATE_MONTH: f"{now.month:02}",
             SYSTEM_DATE_DAY: f"{now.day:02}",
             SYSTEM_DATE_HOUR: f"{now.hour:02}",

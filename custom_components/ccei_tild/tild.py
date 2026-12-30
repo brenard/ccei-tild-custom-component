@@ -1,4 +1,5 @@
 """CCEI Tild client"""
+
 import asyncio
 import json
 import logging
@@ -589,9 +590,11 @@ class CceiTildClient:
         LOGGER.debug("Connection established")
         try:
             LOGGER.debug(
-                "Send message '%s' and awaiting answer..."
-                if awaiting_answer
-                else "Send message '%s' without awaiting answer...",
+                (
+                    "Send message '%s' and awaiting answer..."
+                    if awaiting_answer
+                    else "Send message '%s' without awaiting answer..."
+                ),
                 message,
             )
             writer.write(message.encode(self.encoding))

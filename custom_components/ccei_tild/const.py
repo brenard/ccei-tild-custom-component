@@ -187,7 +187,7 @@ WATER_TEMPERATURE_OFFSET_CODES = {
     3: 3,
 }
 
-DURATION_CODES = {idx: f"{int(idx*15/60):02}:{idx*15%60:02}" for idx in range(1, 96)}
+DURATION_CODES = {idx: f"{int(idx * 15 / 60):02}:{idx * 15 % 60:02}" for idx in range(1, 96)}
 
 HOUR_CODES = {0: "00:00"}
 HOUR_CODES.update(DURATION_CODES)

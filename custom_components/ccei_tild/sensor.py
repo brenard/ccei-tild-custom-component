@@ -1,4 +1,5 @@
 """Sensor platform"""
+
 from homeassistant.const import UnitOfTemperature
 
 from .const import (

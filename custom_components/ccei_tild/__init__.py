@@ -4,6 +4,7 @@ Custom integration to integrate CCEI Tild pool with Home Assistant.
 For more details about this integration, please refer to
 https://github.com/brenard/ccei-tild-custom-component
 """
+
 import logging
 
 import voluptuous as vol

@@ -1,4 +1,5 @@
 """Select platform"""
+
 from homeassistant.const import PERCENTAGE, UnitOfTemperature
 
 from .const import (

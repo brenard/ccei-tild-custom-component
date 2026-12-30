@@ -1,4 +1,5 @@
 """Switch platform"""
+
 from .const import (
     AUX_PROG_ENABLED,
     AUX_PROG_FIRST_RANGE_ENABLED,

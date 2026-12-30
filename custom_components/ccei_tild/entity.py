@@ -1,4 +1,5 @@
 """TildEntity class"""
+
 import logging
 
 from homeassistant.components.light import ENTITY_ID_FORMAT as LIGHT_ENTITY_ID_FORMAT
