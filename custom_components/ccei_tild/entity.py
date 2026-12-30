@@ -6,6 +6,7 @@ from homeassistant.components.light import LightEntity
 from homeassistant.components.select import ENTITY_ID_FORMAT as SELECT_ENTITY_ID_FORMAT
 from homeassistant.components.select import SelectEntity
 from homeassistant.components.sensor import ENTITY_ID_FORMAT as SENSOR_ENTITY_ID_FORMAT
+from homeassistant.components.sensor import SensorEntity
 from homeassistant.components.switch import ENTITY_ID_FORMAT as SWITCH_ENTITY_ID_FORMAT
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import callback
@@ -94,14 +95,14 @@ class TildEntity(CoordinatorEntity):
         return self._sensor_data_key
 
 
-class TildSensorEntity(TildEntity):
+class TildSensorEntity(TildEntity, SensorEntity):
     """Representation of a CCEI Tild sensor entity."""
 
     _entity_id_format = SENSOR_ENTITY_ID_FORMAT
 
     @property
-    def state(self):
-        """Return the state of the sensor."""
+    def native_value(self):
+        """Return the value of the sensor."""
         return self.sensor_data
 
 
@@ -111,6 +112,14 @@ class TildToggleableEntity(TildEntity):
     Based on https://developers.home-assistant.io/docs/integration_fetching_data
     #coordinated-single-api-poll-for-data-for-all-entities
     """
+
+    @property
+    def is_on(self) -> bool | None:
+        """Return true if the entity is on."""
+        value = self.sensor_data
+        if value is None:
+            return None
+        return {ON: True, OFF: False}.get(value)
 
     @callback
     def _handle_coordinator_update(self) -> None:
