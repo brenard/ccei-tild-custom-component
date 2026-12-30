@@ -66,7 +66,6 @@ class CceiTildFlowHandler(CceiTildBaseConfigFlowHandler, config_entries.ConfigFl
     """Config flow for CCEI Tild."""
 
     VERSION = 2
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
 
     async def async_step_user(self, user_input=None):
         """Handle a flow initialized by the user."""
