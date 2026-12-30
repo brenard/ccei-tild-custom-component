@@ -20,7 +20,7 @@ class TildLight(TildLightEntity):
 
     _attr_id_key = "tild_light"
     _attr_icon = "mdi:light-flood-up"
+    _attr_supported_color_modes = {ColorMode.ONOFF}
+    _attr_color_mode = ColorMode.ONOFF
 
     _sensor_data_key = LIGHT_ENABLED
-
-    supported_color_modes = [ColorMode.ONOFF]
