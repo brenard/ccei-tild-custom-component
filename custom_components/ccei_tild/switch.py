@@ -106,7 +106,7 @@ class TildFiltrationProgrammingThermoregulatedSwitch(TildSwitchEntity):
 class TildFiltrationProgrammingWeekEndModeSwitch(TildSwitchEntity):
     """Manage the filtration programming week-end mode"""
 
-    _attr_id_key = "tild_filtration_prog_week_end_mode status"
+    _attr_id_key = "tild_filtration_prog_week_end_mode_status"
     _attr_icon = "mdi:calendar-weekend"
 
     _sensor_data_key = FIL_PROG_WEEK_END_MODE_ENABLED
