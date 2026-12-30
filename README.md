@@ -1,40 +1,40 @@
 # CCEI Tild integration for Home Assistant
 
-The repository provide a Home Assistant integration for CCEI Tild pool box. It's allow to retrieve
-the current state of the Tild box (water temperature, light, filtration, ...), act on it (turn on/off
-the filtration/auxiliary/light, change it color/intensity, ...) and edit it configuration
-(light/filtration/auxiliary programming).
+This repository provides a Home Assistant integration for the CCEI Tild pool box. It lets you
+retrieve the current state of the Tild box (water temperature, light, filtration, etc.), control it
+(turn filtration/auxiliary/light on or off, change color or intensity), and edit its programming
+schedules.
 
-It's initialy based on [Ricky_D](https://forum.hacf.fr/u/Ricky_D) works to reverse the protocol used
+It is initially based on [Ricky_D](https://forum.hacf.fr/u/Ricky_D)'s work reversing the protocol
 between the [smartphone app](https://play.google.com/store/apps/details?id=com.ccei.tild) and the
-device before I taked care about this project to make it a real and complete Home-Assistant
-integration. Thank's to him !
+device, before I taked care about this project to make it a real and complete Home-Assistant
+integration. Thanks to him!
 
-**Note:** This integration is borned on [the HACF forum](https://forum.hacf.fr/t/tild-piscine/22627).
+**Note:** This integration started on [the HACF forum](https://forum.hacf.fr/t/tild-piscine/22627).
 
 ## Installation
 
-### Using HACS
+### Home Assistant Marketplace (formerly HACS)
 
-Add CCEI Tild integration via HACS:
+Starting with Home Assistant 2026.11, the Marketplace is built into Home Assistant and replaces
+standalone HACS installation workflows (existing custom repositories and updates remain supported).
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=brenard&repository=ccei-tild-custom-component&category=integration)
-
-Add your CCEI Tild pool box via the Integration menu:
+1. Open **Settings > Marketplace** (or add the custom repository `brenard/ccei-tild-custom-component`
+   via *Add from link* if it is not yet listed in the catalog).
+2. Install **CCEI Tild** and restart Home Assistant if prompted.
+3. Go to **Settings > Devices & services**, click **+ Add integration**, and select **CCEI Tild**.
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ccei_tild)
 
-_Note:_ A [request](https://github.com/hacs/default/pull/2160) for integration as default repository
-in HACS is currently pending.
+If you still run an older setup using HACS directly:
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=brenard&repository=ccei-tild-custom-component&category=integration)
 
 ### Manually
 
-Put the `custom_components/ccei_tild` directory in your Home Assistant `custom_components` directory
-and restart Home Assistant. You can now add this integration (look for _"CCEI Tild"_) and provide the
-IP address (or hostname) of your Tild box.
-
-__Note:__ The `custom_components` directory is located in the same directory of the
-`configuration.yaml`. If it doesn't exists, create it.
+Copy the `custom_components/ccei_tild` directory into your Home Assistant `custom_components`
+folder (next to `configuration.yaml`, creating `custom_components` if needed) and restart Home
+Assistant. Then add **CCEI Tild** from **Settings > Devices & services**.
 
 ## Run development environment
 
@@ -52,7 +52,7 @@ inside the Home-Assistant container (`0.0.0.0:30302`). As a regular Tild box, it
 automatically discovered when you add the integration, or you could enter the `127.0.0.1` IP address
 (or `localhost`) in the configuration dialog.
 
-__Note:__ you could disable it by setting the `USE_FAKE_TILD` variable to zero inside the `manage` script.
+**Note:** You can disable it by setting `USE_FAKE_TILD=0` in the `manage` script.
 
 Futhermore, the `manage analyse-tild-state-data` command is provided to help to analyse raw status
 data retrieved from Tild box:
