@@ -22,9 +22,9 @@ class CceiTildDataUpdateCoordinator(DataUpdateCoordinator):
         )
 
     async def _update_tild_data(self):
-        """Return the water consumption."""
+        """Return the Tild sensors data."""
         sensors_data = await self.hass.data[DOMAIN][CLIENT].get_sensors_data()
-        return self._format_data(sensors_data)
+        return self._format_data(sensors_data if isinstance(sensors_data, dict) else None)
 
     @staticmethod
     def _format_data(sensors_data):

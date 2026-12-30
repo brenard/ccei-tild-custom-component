@@ -605,6 +605,7 @@ class CceiTildClient:
             LOGGER.exception("Error occured calling Tild host %s (message=%s)", self.host, message)
         finally:
             writer.close()
+            await writer.wait_closed()
         return False
 
     async def get_sensors_data(self):
