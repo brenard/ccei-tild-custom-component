@@ -80,25 +80,28 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         hass.data.setdefault(DOMAIN, {})
 
     host = entry.data.get(CONF_HOST)
-    refresh_rate = entry.data.get(CONF_REFRESH_RATE)
+    refresh_rate = entry.data.get(CONF_REFRESH_RATE, CONF_REFRESH_RATE_DEFAULT)
 
     hass.data[DOMAIN][CLIENT] = CceiTildClient(host, hass=hass)
 
     coordinator = CceiTildDataUpdateCoordinator(hass, LOGGER, refresh_rate=refresh_rate)
     hass.data[DOMAIN][COORDINATOR] = coordinator
 
-    async def update_listener(hass, entry):
+    async def update_listener(hass_arg: HomeAssistant, entry_arg: ConfigEntry):
         """Handle options update."""
-        host = entry.options.get(CONF_HOST)
-        refresh_rate = entry.options.get(CONF_REFRESH_RATE)
-        LOGGER.debug("Options updated: host=%s / refresh rate=%d", host, refresh_rate)
+        host_val = entry_arg.data.get(CONF_HOST) or entry_arg.options.get(CONF_HOST)
+        refresh_rate_val = entry_arg.data.get(
+            CONF_REFRESH_RATE,
+            entry_arg.options.get(CONF_REFRESH_RATE, CONF_REFRESH_RATE_DEFAULT),
+        )
+        LOGGER.debug("Options updated: host=%s / refresh rate=%d", host_val, refresh_rate_val)
 
-        hass.data[DOMAIN][CLIENT] = CceiTildClient(host, hass=hass)
+        hass_arg.data[DOMAIN][CLIENT] = CceiTildClient(host_val, hass=hass_arg)
 
-        LOGGER.debug("Update coordinator refresh interval (%d minutes)", refresh_rate)
-        hass.data[DOMAIN][COORDINATOR].set_refresh_rate(refresh_rate)
+        LOGGER.debug("Update coordinator refresh interval (%d minutes)", refresh_rate_val)
+        hass_arg.data[DOMAIN][COORDINATOR].set_refresh_rate(refresh_rate_val)
         LOGGER.debug("Force update coordinator")
-        await hass.data[DOMAIN][COORDINATOR].async_refresh()
+        await hass_arg.data[DOMAIN][COORDINATOR].async_refresh()
 
     entry.async_on_unload(entry.add_update_listener(update_listener))
 

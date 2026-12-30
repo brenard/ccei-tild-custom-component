@@ -14,6 +14,10 @@ LOGGER = logging.getLogger(__name__)
 class CceiTildBaseConfigFlowHandler:
     """Base config flow for CCEI Tild."""
 
+    def __init__(self):
+        """Initialize base flow state."""
+        self._errors: dict[str, str] = {}
+
     async def check_tild_connection(self, host):
         """Test to connect on Tild box to validate new configuration"""
         try:
@@ -79,7 +83,9 @@ class CceiTildFlowHandler(CceiTildBaseConfigFlowHandler, config_entries.ConfigFl
                 return self.async_create_entry(title=title, data=user_input)
 
         return self.async_show_form(
-            step_id="user", data_schema=self._get_config_schema(user_input, ask_for_name=True)
+            step_id="user",
+            data_schema=self._get_config_schema(user_input, ask_for_name=True),
+            errors=self._errors,
         )
 
     @staticmethod
@@ -109,8 +115,17 @@ class CceiTildOptionsFlowHandler(CceiTildBaseConfigFlowHandler, config_entries.O
 
         LOGGER.debug("Config entry=%s", self.config_entry)
         LOGGER.debug("Config entry options=%s", self.config_entry.options)
+        current_defaults = {
+            CONF_HOST: self.config_entry.data.get(
+                CONF_HOST, self.config_entry.options.get(CONF_HOST)
+            ),
+            CONF_REFRESH_RATE: self.config_entry.data.get(
+                CONF_REFRESH_RATE,
+                self.config_entry.options.get(CONF_REFRESH_RATE, CONF_REFRESH_RATE_DEFAULT),
+            ),
+        }
         return self.async_show_form(
             step_id="init",
-            data_schema=self._get_config_schema(self.config_entry.options),
+            data_schema=self._get_config_schema(current_defaults),
             errors=self._errors,
         )
