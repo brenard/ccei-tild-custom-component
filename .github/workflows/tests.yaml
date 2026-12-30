@@ -31,9 +31,9 @@ jobs:
           pip install --constraint=.github/workflows/constraints.txt pip
           pip --version
 
-      - name: Install Python modules
+      - name: Install pre-commit
         run: |
-          pip install --constraint=.github/workflows/constraints.txt pre-commit black flake8 reorder-python-imports pylint
+          pip install --constraint=.github/workflows/constraints.txt pre-commit
 
       - name: Run pre-commit on all files
         run: |
